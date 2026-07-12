@@ -4,6 +4,8 @@ ProductAgent MVP v0.1 is a small AI-native workflow experiment built inside Line
 
 This repo is a sanitized case study, not the private implementation repo. It summarizes the architecture, the live smoke validation, and the product lesson that mattered most: useful AI agents need deterministic authority boundaries, not just prompts.
 
+> **Repository type:** documentation-only case study. There is no runnable service or public implementation in this repository.
+
 ## What I built
 
 - A custom ProductAgent running inside Linear
@@ -16,6 +18,18 @@ This repo is a sanitized case study, not the private implementation repo. It sum
 ## How it works
 
 Linear sends ProductAgent a webhook. ProductAgent decides whether the event is a product request, an approval attempt, or something else. Product Brief creation can use a model when needed, but approval handling is deterministic and exact: the Founder must approve the specific version, the content hash must match, and the system must record the approval before anything else happens.
+
+```mermaid
+flowchart LR
+    A[Linear webhook] --> B{Event type}
+    B -->|Product request| C[Draft versioned brief]
+    C --> D[Store content hash and provenance]
+    B -->|Approval attempt| E[Deterministic approval checks]
+    E --> F{Founder, version, and hash match?}
+    F -->|No| G[Reject with terminal reason]
+    F -->|Yes| H[Write immutable approval record]
+    H --> I[Mark exact brief version approved]
+```
 
 ## Live validation
 
@@ -50,4 +64,8 @@ The next project is an Email Agent vertical slice built with a Pocock-style work
 ## Documentation
 
 - [Case study details](docs/product-agent-v0.1.md)
+- [Sanitized evidence pack](docs/evidence-pack.md)
 
+## License
+
+The original case-study text and diagrams are licensed under [CC BY 4.0](LICENSE).
